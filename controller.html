@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sorting Controller</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .controller { 
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px; 
+        }
+        .hint { 
+            color: #666;
+            font-size: 0.85rem;
+        }
+        .control-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="controller">
+        <h1>Sorting Controller</h1>
+        
+        <div class="control-group">
+            <label for="array-input">Array Values (comma-separated)</label>
+            <input id="array-input" type="text" placeholder="e.g. 34,12,78,5" />
+            <br>
+            <small class="hint">Leave empty to auto-generate a random array.</small>
+        </div>
+        
+        <div class="control-group">
+            <label for="algorithm-select">Algorithm</label>
+            <select id="algorithm-select">
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="insertion">Insertion Sort</option>
+                <option value="quick">Quick Sort</option>
+                <option value="merge">Merge Sort</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label for="speed">Speed</label>
+            <input id="speed" type="range" min="1" max="100" value="50" />
+            <span id="speed-val">50</span>
+        </div>
+        
+        <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+            <button id="open-viz" class="btn btn-primary">Open Visualizer</button>
+            <button id="fill-sample" class="btn">Fill Sample</button>
+            <small class="hint">Visualizer opens in a new tab/window and runs the sorting in realtime.</small>
+        </div>
+    </div>
+
+    <script>
+        const openBtn = document.getElementById('open-viz');
+        const fillBtn = document.getElementById('fill-sample');
+        const speed = document.getElementById('speed');
+        const speedVal = document.getElementById('speed-val');
+        
+        speed.addEventListener('input', (e) => speedVal.textContent = e.target.value);
+        
+        fillBtn.addEventListener('click', () => {
+            document.getElementById('array-input').value = '45,12,78,3,90,23,67,10,55,2';
+        });
+        
+        let vizWindow = null;
+        
+        openBtn.addEventListener('click', () => {
+            const arr = document.getElementById('array-input').value.trim();
+            const alg = document.getElementById('algorithm-select').value;
+            const sp = Number(document.getElementById('speed').value) || 50;
+            
+            const config = { arrayInput: arr, algorithm: alg, speed: sp };
+            
+            // Save to localStorage as a fallback
+            try { 
+                localStorage.setItem('sortingConfig', JSON.stringify(config)); 
+            } catch (e) { 
+                /* ignore */ 
+            }
+            
+            // Open visualizer and send config via postMessage for real-time connection
+            if (!vizWindow || vizWindow.closed) {
+                vizWindow = window.open('visualizer.html', '_blank');
+            } else {
+                vizWindow.focus();
+            }
+            
+            // When the window is ready, post the config. Use a short interval until it succeeds.
+            const send = () => {
+                if (!vizWindow || vizWindow.closed) return;
+                try {
+                    console.log('controller: posting start message to visualizer', config);
+                    // Use '*' so messaging works when pages are opened via file:// or different origins
+                    vizWindow.postMessage({ type: 'start', config }, '*');
+                } catch (e) {
+                    console.error('controller: postMessage failed', e);
+                }
+            };
+            
+            // Send immediately and a couple more times to ensure delivery
+            send();
+            setTimeout(send, 200);
+            setTimeout(send, 800);
+        });
+    </script>
+</body>
+</html>

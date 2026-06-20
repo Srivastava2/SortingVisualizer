@@ -1,0 +1,99 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithm Visualizer</title>
+    <link rel="stylesheet" href="style.css"> 
+</head> 
+<body>
+    <div class="container">
+        <header>
+            <h1>Sorting Algorithm Visualizer</h1>
+            <p class="subtitle">A learning project for Data Structures & Algorithms</p>
+        </header>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="algorithm-select">Algorithm:</label>
+                <select id="algorithm-select">
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="selection">Selection Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                    <option value="quick">Quick Sort</option>
+                    <option value="merge">Merge Sort</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="array-input">Array Values (comma-separated):</label>
+                <input type="text" id="array-input" placeholder="e.g. 45,12,78,3,90" />
+                <small class="hint">Leave empty to generate a random array.</small>
+            </div>
+            <div class="control-group">
+                <label for="speed-slider">Speed: <span id="speed-value">50</span>%</label>
+                <input type="range" id="speed-slider" min="1" max="100" value="50">
+            </div>
+            <div class="button-group">
+                <button id="generate-btn" class="btn btn-primary">Generate New Array</button>
+                <button id="sort-btn" class="btn btn-success">Start Sorting</button>
+            </div>
+            <div class="control-group">
+                <label>Array Count: <span id="array-count">0</span></label>
+            </div>
+        </div>
+        
+        <div id="info-panel" class="info-panel">
+            <h2 id="algo-name">Bubble Sort</h2>
+            <div class="complexity-grid">
+                <div class="complexity-item">
+                    <strong>Time Complexity:</strong>
+                    <ul>
+                        <li>Best: <span id="time-best" class="complexity-value">O(n)</span></li>
+                        <li>Average: <span id="time-avg" class="complexity-value">O(n²)</span></li>
+                        <li>Worst: <span id="time-worst" class="complexity-value">O(n²)</span></li>
+                    </ul>
+                </div>
+                <div class="complexity-item">
+                    <strong>Space Complexity:</strong>
+                    <span id="space-comp" class="complexity-value">O(1)</span>
+                </div>
+            </div>
+            <div class="explanation">
+                <strong>How it works:</strong>
+                <p id="algo-description">
+                    Repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order. The pass through the list is repeated until the list is sorted.
+                </p>
+            </div>
+        </div>
+        
+        <div class="visualization-container">
+            <div id="bars-container" class="bars-container">
+                </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color default"></div>
+                <span>Unsorted</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color compare"></div>
+                <span>Comparing</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color swap"></div>
+                <span>Swapping</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color sorted"></div>
+                <span>Sorted</span>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Built with HTML, CSS & JavaScript | No frameworks used</p>
+        </footer>
+    </div>
+    <script src="script.js"></script> 
+</body> 
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sorting Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sorting Visualizer</h1>
+            <div id="status" style="font-size:0.95rem;color:#444;margin-top:8px">
+                Waiting for configuration...
+            </div>
+        </header>
+        
+        <div id="info-panel" class="info-panel">
+            <h2 id="algo-name">Algorithm</h2>
+            <div class="complexity-grid">
+                <div class="complexity-item">
+                    <strong>Time Complexity:</strong>
+                    <ul>
+                        <li>Best: <span id="time-best" class="complexity-value">-</span></li>
+                        <li>Average: <span id="time-avg" class="complexity-value">-</span></li>
+                        <li>Worst: <span id="time-worst" class="complexity-value">-</span></li>
+                    </ul>
+                </div>
+                <div class="complexity-item">
+                    <strong>Space Complexity:</strong>
+                    <span id="space-comp" class="complexity-value">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="visualization-container">
+            <div id="bars-container" class="bars-container"></div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color default"></div>
+                <span>Unsorted</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color compare"></div>
+                <span>Comparing</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color swap"></div>
+                <span>Swapping</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color sorted"></div>
+                <span>Sorted</span>
+            </div>
+        </div>
+    </div>
+    
+    <script src="visualizer.js"></script>
+</body>
+</html>
